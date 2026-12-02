@@ -17,7 +17,7 @@
 
 Benutzerdefinierte Home Assistant Integration für **Klipsch Flexus** Soundbars — Steuerung über **native lokale HTTP-API**, ohne Cloud, ohne Verzögerungen.
 
-> ✅ **42 Entitäten**. Alle Schreibbefehle sind live auf der Firmware von 2026 verifiziert (HMAC-signiert) und funktionieren auch im Standby. Jeder Commit auf `main` wird zuerst lokal getestet: siehe [Testergebnisse](#testergebnisse).
+> ✅ **43 Entitäten**. Alle Schreibbefehle sind live auf der Firmware von 2026 verifiziert (HMAC-signiert) und funktionieren auch im Standby. Jeder Commit auf `main` wird zuerst lokal getestet: siehe [Testergebnisse](#testergebnisse).
 
 ## 📸 Dashboard
 
@@ -44,7 +44,7 @@ Ein eigenes Lovelace-Dashboard, komplett auf den Entitäten der Integration — 
 | **Flexus CORE 200** | 3.1.2 | Dolby Atmos up-firing |
 | **Flexus CORE 100** | 2.1 | Virtual Dolby Atmos |
 
-Die Integration prüft das Modell nicht. Sie fügt jede Flexus-Soundbar hinzu, die sich über Google Cast meldet, und nutzt für jedes Modell dieselbe lokale API und dieselben 42 Entitäten. Der Maintainer testet auf einer CORE 300. Ein Regler für Hardware, die Ihr Modell nicht hat (zum Beispiel die Höhenkanäle einer CORE 100), kann mit einer Fehlermeldung fehlschlagen.
+Die Integration prüft das Modell nicht. Sie fügt jede Flexus-Soundbar hinzu, die sich über Google Cast meldet, und nutzt für jedes Modell dieselbe lokale API und dieselben 43 Entitäten. Der Maintainer testet auf einer CORE 300. Ein Regler für Hardware, die Ihr Modell nicht hat (zum Beispiel die Höhenkanäle einer CORE 100), kann mit einer Fehlermeldung fehlschlagen.
 
 > Die Soundbar muss zuerst **vollständig in der offiziellen Klipsch Connect Plus App eingerichtet werden** — durchlaufen Sie die gesamte Ersteinrichtung mindestens einmal (WLAN, Firmware-Update, Lautsprecher-Kopplung, Dirac-Kalibrierung). Auf der 2026er-Firmware werden dabei auch die Zugangsdaten zum Signieren der Befehle bereitgestellt, sodass eine unvollständige Einrichtung die meisten Befehle ohne Autorisierung lässt. Diese Integration übernimmt nur die laufende Steuerung.
 
@@ -79,7 +79,7 @@ Den Live-Status pro Befehl zeigt **Download diagnostics** (Abschnitt `command_he
 ## Funktionen
 
 ### Media Player
-- **Lautstärke** — Pegel einstellen, schrittweise erhöhen/verringern, Stummschaltung
+- **Lautstärke** — Pegel einstellen, schrittweise erhöhen/verringern (Schrittweite in den Optionen einstellbar), Stummschaltung, dazu eine Number **Lautstärke (0–50)** auf der eigenen Skala der Soundbar
 - **Ein/Aus** — Einschalten / Ausschalten (Netzwerk-Standby)
 - **Eingangsquelle** — TV ARC, HDMI, SPDIF, Bluetooth, Google Cast. Ist eine Streaming-App (Spotify Connect, TIDAL Connect, QPlay), USB oder die Dirac-Kalibrierung aktiv, zeigt die Quelle dies an
 - **Klangmodus** — Movie, Music, Game, Sport, Night, Direct, Surround, Stereo
@@ -102,7 +102,7 @@ Den Live-Status pro Befehl zeigt **Download diagnostics** (Abschnitt `command_he
 - **Nachtmodus** — reduziert den Dynamikbereich für leises Hören
 - **Dialogmodus** — verbessert die Sprachklarheit (3 Stufen)
 - **Dirac Live** — Raumkorrekturfilter (automatisch vom Gerät erkannt)
-- **LED-Helligkeit** — Front-LED: Aus / Gedimmt / Hell
+- **LED-Helligkeit** — Front-LED: Gedimmt / Normal
 - **Leerlauf-Timeout** — Leerlaufzeit bis zum automatischen Standby: Aus / 5 / 10 / 15 / 30 min
 
 ### Einstellungen (Numbers)
@@ -195,6 +195,7 @@ Falls die automatische Erkennung nicht funktioniert (z.B. Netzwerkisolation), k�
 | Host | — | IP-Adresse der Soundbar (erforderlich) |
 | Abfrageintervall | 15 s | Konfigurierbar über Optionen (5–120 s). Im Standby fragt die Integration immer alle 60 s ab |
 | Drahtlose Lautsprecher überwachen | aus | Nur in den Optionen. Liest bei jeder Abfrage, ob jeder drahtlose Subwoofer / Surround verbunden ist (eine zusätzliche Anfrage), damit Aussetzer an seinem Sensor **Verbunden** sichtbar werden. Aus: gelesen nach der Einrichtung und mit dem Button **Drahtlose Lautsprecher lesen** |
+| Lautstärke-Schritt | 2 | Nur in den Optionen (1–5). Um wie viele Stufen Lauter/Leiser die Lautstärke auf der 0–50-Skala der Soundbar ändert; 1 entspricht der Fernbedienung |
 | Geräte-MAC | automatisch erkannt | Nur in den Optionen (optional). Überschreibt die MAC zum Signieren der Schreibbefehle der 2026-Firmware; nur nötig, wenn Befehle außer Lautstärke/Stummschaltung fehlschlagen (siehe Diagnosesensor **Signing MAC**) |
 
 **Tipp:** Weisen Sie der Soundbar eine statische IP / DHCP-Reservierung zu.
@@ -232,6 +233,7 @@ Die Klipsch Flexus hat einen **Single-Thread HTTP-Server**, der jeweils eine Anf
 | Entität | Typ | Kategorie |
 |---------|-----|-----------|
 | Klipsch Flexus CORE 300 | Media Player | — |
+| Lautstärke (0–50) | Number | — |
 | Nachtmodus / Dialogmodus / EQ-Voreinstellung / Dirac-Filter / LED-Helligkeit / Leerlauf-Timeout | Select (x6) | Konfiguration |
 | Back Height / Left / Right, Front Height, Side Left / Right | Number (x6) | Konfiguration |
 | Wired Subwoofer / Wireless Subwoofers | Number (x2) | Konfiguration |
@@ -245,7 +247,7 @@ Die Klipsch Flexus hat einen **Single-Thread HTTP-Server**, der jeweils eine Anf
 | Drahtlose Lautsprecher lesen | Button | Diagnose |
 | Verbunden (auf dem Gerät jedes drahtlosen Lautsprechers) | Binary Sensor (einer pro gekoppeltem Lautsprecher, bis zu 4) | Diagnose |
 
-**Gesamt: 42 Entitäten** (1 Media Player + 6 Selects + 13 Numbers + 10 Switches + 11 Sensors + 1 Button), plus ein Verbunden-Sensor pro gekoppeltem drahtlosem Lautsprecher
+**Gesamt: 43 Entitäten** (1 Media Player + 6 Selects + 14 Numbers + 10 Switches + 11 Sensors + 1 Button), plus ein Verbunden-Sensor pro gekoppeltem drahtlosem Lautsprecher
 
 ## Fehlerbehebung
 

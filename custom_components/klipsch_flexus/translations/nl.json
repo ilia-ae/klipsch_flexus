@@ -38,11 +38,13 @@
         "data": {
           "scan_interval": "Pollinginterval (seconden)",
           "device_mac": "MAC-adres van het apparaat (optioneel)",
-          "monitor_speakers": "Draadloze luidsprekers bewaken"
+          "monitor_speakers": "Draadloze luidsprekers bewaken",
+          "volume_step": "Volumestap"
         },
         "data_description": {
           "device_mac": "Alleen nodig als schrijfopdrachten (ingang, geluidsmodus, EQ…) op de firmware van 2026 niet worden geauthenticeerd. Laat leeg voor automatische detectie; voer anders het MAC-adres van de soundbar in.",
-          "monitor_speakers": "Controleert bij elke poll (één extra verzoek) of elke draadloze subwoofer / surround verbonden is, zodat een luidspreker die wegvalt zichtbaar wordt op de sensor Verbonden. Uit: één keer na de installatie en wanneer je op Draadloze luidsprekers uitlezen drukt."
+          "monitor_speakers": "Controleert bij elke poll (één extra verzoek) of elke draadloze subwoofer / surround verbonden is, zodat een luidspreker die wegvalt zichtbaar wordt op de sensor Verbonden. Uit: één keer na de installatie en wanneer je op Draadloze luidsprekers uitlezen drukt.",
+          "volume_step": "Met hoeveel niveaus volume omhoog/omlaag verandert op de 0–50-schaal van de soundbar. 1 komt overeen met de afstandsbediening; 2 was eerder de vaste stap."
         }
       }
     },
@@ -94,9 +96,8 @@
       "led_mode": {
         "name": "5. Led-helderheid",
         "state": {
-          "off": "Uit",
           "dim": "Gedimd",
-          "bright": "Helder"
+          "normal": "Normaal"
         }
       },
       "idle_timeout": {
@@ -149,6 +150,9 @@
       },
       "balance": {
         "name": "Balans"
+      },
+      "volume_level": {
+        "name": "Volume (0–50)"
       }
     },
     "sensor": {

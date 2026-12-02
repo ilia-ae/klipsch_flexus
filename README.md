@@ -17,7 +17,7 @@
 
 Home Assistant custom integration for **Klipsch Flexus** soundbars — control via **native local HTTP API**, no cloud, no delays.
 
-> ✅ **42 entities**. All write commands are verified live on 2026 firmware (HMAC-signed) and work in standby. Every commit on `main` is tested locally first: see [Test results](#test-results).
+> ✅ **43 entities**. All write commands are verified live on 2026 firmware (HMAC-signed) and work in standby. Every commit on `main` is tested locally first: see [Test results](#test-results).
 
 ## 📸 Dashboard
 
@@ -44,7 +44,7 @@ A custom Lovelace dashboard driven entirely by the integration's entities — in
 | **Flexus CORE 200** | 3.1.2 | Dolby Atmos up-firing |
 | **Flexus CORE 100** | 2.1 | Virtual Dolby Atmos |
 
-The integration does not check the model. It adds any Flexus soundbar that announces itself over Google Cast, and it uses the same local API and the same 42 entities for every model. The maintainer tests on a CORE 300. A control for hardware your model does not have (for example the height channels on a CORE 100) can fail with an error.
+The integration does not check the model. It adds any Flexus soundbar that announces itself over Google Cast, and it uses the same local API and the same 43 entities for every model. The maintainer tests on a CORE 300. A control for hardware your model does not have (for example the height channels on a CORE 100) can fail with an error.
 
 > The soundbar must be **fully set up first in the official Klipsch Connect Plus app** — go through the entire onboarding at least once (Wi-Fi, firmware update, speaker pairing, Dirac calibration). On 2026 firmware this is also what provisions the write-auth credential the integration relies on, so a half-finished app setup leaves most commands unauthorized. This integration handles ongoing control only.
 
@@ -79,7 +79,7 @@ Older firmware (pre-`1.1.3`) is unaffected and keeps full control via the legacy
 ## Features
 
 ### Media Player
-- **Volume** — set level, step up/down, mute/unmute
+- **Volume** — set level, step up/down (step configurable in Options), mute/unmute, plus a **Volume (0–50)** number on the soundbar's own scale
 - **Power** — turn on / off (network standby)
 - **Input source** — TV ARC, HDMI, SPDIF, Bluetooth, Google Cast. While a streaming app (Spotify Connect, TIDAL Connect, QPlay), USB or Dirac calibration is active, the source shows it
 - **Sound mode** — Movie, Music, Game, Sport, Night, Direct, Surround, Stereo
@@ -102,7 +102,7 @@ Older firmware (pre-`1.1.3`) is unaffected and keeps full control via the legacy
 - **Night Mode** — reduces dynamic range for quiet listening
 - **Dialog Mode** — boosts dialog clarity (3 levels)
 - **Dirac Live** — room correction filter (auto-discovered from device)
-- **LED Brightness** — front LED: Off / Dim / Bright
+- **LED Brightness** — front LED: Dim / Normal
 - **Idle Timeout** — idle time before auto-standby: Off / 5 / 10 / 15 / 30 min
 
 ### Settings Numbers
@@ -195,6 +195,7 @@ If auto-discovery doesn't work (e.g. network isolation), you can always add the 
 | Host | — | IP address of the soundbar (required) |
 | Poll interval | 15 s | Configurable via Options (5–120 s). In standby the integration always polls every 60 s |
 | Monitor wireless speakers | off | Options only. Reads on every poll whether each wireless subwoofer / surround is linked (one extra request), so drop-outs show on its **Connected** sensor. Off: read after setup and with the **Read wireless speakers** button |
+| Volume step | 2 | Options only (1–5). How many levels volume up/down changes on the soundbar's 0–50 scale; 1 matches the remote |
 | Device MAC | auto-detected | Options only (optional). Overrides the MAC used to sign 2026-firmware writes; only needed if commands other than volume/mute fail (see the **Signing MAC** diagnostic sensor) |
 
 **Tip:** Assign a static IP / DHCP reservation to the soundbar for reliable operation.
@@ -232,6 +233,7 @@ The Klipsch Flexus has a **single-threaded HTTP server** that processes one requ
 | Entity | Type | Category |
 |--------|------|----------|
 | Klipsch Flexus CORE 300 | Media Player | — |
+| Volume (0–50) | Number | — |
 | Night Mode / Dialog Mode / EQ Preset / Dirac Filter / LED Brightness / Idle Timeout | Select (x6) | Config |
 | Back Height / Left / Right, Front Height, Side Left / Right | Number (x6) | Config |
 | Wired Subwoofer / Wireless Subwoofers | Number (x2) | Config |
@@ -245,7 +247,7 @@ The Klipsch Flexus has a **single-threaded HTTP server** that processes one requ
 | Read wireless speakers | Button | Diagnostic |
 | Connected (on each wireless speaker's device) | Binary Sensor (one per paired speaker, up to 4) | Diagnostic |
 
-**Total: 42 entities** (1 media player + 6 selects + 13 numbers + 10 switches + 11 sensors + 1 button), plus one Connected sensor per paired wireless speaker
+**Total: 43 entities** (1 media player + 6 selects + 14 numbers + 10 switches + 11 sensors + 1 button), plus one Connected sensor per paired wireless speaker
 
 ## Troubleshooting
 

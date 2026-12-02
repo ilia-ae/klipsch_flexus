@@ -38,11 +38,13 @@
         "data": {
           "scan_interval": "Poll interval (seconds)",
           "device_mac": "Device MAC (optional)",
-          "monitor_speakers": "Monitor wireless speakers"
+          "monitor_speakers": "Monitor wireless speakers",
+          "volume_step": "Volume step"
         },
         "data_description": {
           "device_mac": "Only needed if write commands (input, sound mode, EQ…) fail to authenticate on 2026 firmware. Leave empty to auto-detect; otherwise enter the soundbar's MAC address.",
-          "monitor_speakers": "Reads every poll (one extra request) whether each wireless subwoofer / surround is linked, so a speaker that drops out shows on its Connected sensor. Off: read once after setup and when you press Read wireless speakers."
+          "monitor_speakers": "Reads every poll (one extra request) whether each wireless subwoofer / surround is linked, so a speaker that drops out shows on its Connected sensor. Off: read once after setup and when you press Read wireless speakers.",
+          "volume_step": "How many levels volume up/down changes on the soundbar's 0–50 scale. 1 matches the remote; 2 was the fixed step before."
         }
       }
     },
@@ -94,9 +96,8 @@
       "led_mode": {
         "name": "5. LED Brightness",
         "state": {
-          "off": "Off",
           "dim": "Dim",
-          "bright": "Bright"
+          "normal": "Normal"
         }
       },
       "idle_timeout": {
@@ -149,6 +150,9 @@
       },
       "balance": {
         "name": "Balance"
+      },
+      "volume_level": {
+        "name": "Volume (0–50)"
       }
     },
     "sensor": {

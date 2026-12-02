@@ -38,11 +38,13 @@
         "data": {
           "scan_interval": "Intervalo de consulta (segundos)",
           "device_mac": "MAC do dispositivo (opcional)",
-          "monitor_speakers": "Monitorizar caixas sem fios"
+          "monitor_speakers": "Monitorizar caixas sem fios",
+          "volume_step": "Passo do volume"
         },
         "data_description": {
           "device_mac": "Necessário apenas se os comandos de escrita (entrada, modo de som, EQ…) falharem na autenticação no firmware 2026. Deixe vazio para deteção automática; caso contrário, introduza o endereço MAC da soundbar.",
-          "monitor_speakers": "Verifica a cada consulta (um pedido a mais) se cada subwoofer / surround sem fios está ligado, para que uma queda apareça no seu sensor Conectado. Desligado: lê uma vez após a configuração e quando premir Ler caixas sem fios."
+          "monitor_speakers": "Verifica a cada consulta (um pedido a mais) se cada subwoofer / surround sem fios está ligado, para que uma queda apareça no seu sensor Conectado. Desligado: lê uma vez após a configuração e quando premir Ler caixas sem fios.",
+          "volume_step": "Quantos níveis o aumentar/diminuir volume altera na escala 0–50 da soundbar. 1 corresponde ao comando; 2 era o passo fixo anterior."
         }
       }
     },
@@ -94,9 +96,8 @@
       "led_mode": {
         "name": "5. Brilho do LED",
         "state": {
-          "off": "Desligado",
           "dim": "Ténue",
-          "bright": "Brilhante"
+          "normal": "Normal"
         }
       },
       "idle_timeout": {
@@ -149,6 +150,9 @@
       },
       "balance": {
         "name": "Balanço"
+      },
+      "volume_level": {
+        "name": "Volume (0–50)"
       }
     },
     "sensor": {

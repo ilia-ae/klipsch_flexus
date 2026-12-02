@@ -9,7 +9,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from .const import CHANNEL_LEVEL_RANGE, CHANNEL_LEVEL_RANGES, CHANNEL_LEVELS, CONFIG_NUMBERS, DOMAIN
+from .const import CHANNEL_LEVEL_RANGE, CHANNEL_LEVEL_RANGES, CHANNEL_LEVELS, CONFIG_NUMBERS, DOMAIN, VOLUME_MAX_DEFAULT
 from .coordinator import KlipschCoordinator
 from .entity import KlipschControllableEntity
 
@@ -23,6 +23,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_e
         registry.async_remove(old)
     entities: list[NumberEntity] = [KlipschChannelLevel(coordinator, entry, key, icon) for key, icon in CHANNEL_LEVELS]
     entities += [KlipschSettingNumber(coordinator, entry, *cfg) for cfg in CONFIG_NUMBERS]
+    entities.append(KlipschVolumeNumber(coordinator, entry))
     async_add_entities(entities)
 
 
@@ -100,3 +101,37 @@ class KlipschSettingNumber(KlipschControllableEntity, NumberEntity):
         val: float = float(value) if self._vtype == "double_" else int(value)
         await self.coordinator.api.set_number(self._key, val, self._vtype)
         self._optimistic_update(**{self._key: val})
+
+
+class KlipschVolumeNumber(KlipschControllableEntity, NumberEntity):
+    """Volume on the soundbar's own scale (0..50), the number the app and display show.
+
+    The media player can only express volume as 0..1; this entity lets automations
+    and dashboards set an exact device level (e.g. 20 -> 20 on the bar).
+    """
+
+    _attr_translation_key = "volume_level"
+    _attr_icon = "mdi:volume-high"
+    _attr_native_min_value = 0
+    _attr_native_step = 1
+    _attr_mode = NumberMode.SLIDER
+
+    def __init__(self, coordinator: KlipschCoordinator, entry: ConfigEntry) -> None:
+        super().__init__(coordinator, entry, "volume_level")
+
+    @property
+    def native_max_value(self) -> float:
+        value = (self.coordinator.data or {}).get("volume_max")
+        return value if isinstance(value, int) and value > 0 else VOLUME_MAX_DEFAULT
+
+    @property
+    def native_value(self) -> float | None:
+        data = self.coordinator.data or {}
+        if not data.get("online"):
+            return None
+        return data.get("volume")
+
+    async def async_set_native_value(self, value: float) -> None:
+        level = max(0, min(int(round(value)), int(self.native_max_value)))
+        await self.coordinator.api.set_volume(level)
+        self._optimistic_update(volume=level)

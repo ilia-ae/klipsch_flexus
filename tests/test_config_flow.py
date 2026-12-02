@@ -6,6 +6,7 @@ from contextlib import contextmanager
 from ipaddress import ip_address
 from unittest.mock import AsyncMock, patch
 
+import pytest
 import voluptuous as vol
 from homeassistant import config_entries
 from homeassistant.const import CONF_HOST, CONF_MODEL
@@ -18,7 +19,13 @@ try:
 except ImportError:  # HA < 2026.2
     from homeassistant.components.zeroconf import ZeroconfServiceInfo
 
-from custom_components.klipsch_flexus.const import CONF_DEVICE_MAC, CONF_MONITOR_SPEAKERS, CONF_SCAN_INTERVAL, DOMAIN
+from custom_components.klipsch_flexus.const import (
+    CONF_DEVICE_MAC,
+    CONF_MONITOR_SPEAKERS,
+    CONF_SCAN_INTERVAL,
+    CONF_VOLUME_STEP,
+    DOMAIN,
+)
 
 from .conftest import MOCK_HOST, MOCK_STATUS
 
@@ -454,7 +461,7 @@ async def test_options_flow_mac_can_be_cleared(hass: HomeAssistant) -> None:
     # The frontend omits an emptied optional field → the MAC is cleared.
     result = await hass.config_entries.options.async_configure(result["flow_id"], {CONF_SCAN_INTERVAL: 20})
     assert result["type"] is FlowResultType.CREATE_ENTRY
-    assert result["data"] == {CONF_SCAN_INTERVAL: 20, CONF_MONITOR_SPEAKERS: False}
+    assert result["data"] == {CONF_SCAN_INTERVAL: 20, CONF_MONITOR_SPEAKERS: False, CONF_VOLUME_STEP: 2}
     assert CONF_DEVICE_MAC not in entry.options
 
 
@@ -481,6 +488,7 @@ async def test_options_flow_validates_mac(hass: HomeAssistant) -> None:
         CONF_SCAN_INTERVAL: 20,
         CONF_DEVICE_MAC: "AA:BB:CC:DD:EE:FF",
         CONF_MONITOR_SPEAKERS: False,
+        CONF_VOLUME_STEP: 2,
     }
 
 
@@ -495,4 +503,24 @@ async def test_options_flow_monitor_speakers(hass: HomeAssistant) -> None:
     result = await hass.config_entries.options.async_configure(
         result["flow_id"], {CONF_SCAN_INTERVAL: 15, CONF_MONITOR_SPEAKERS: True}
     )
-    assert result["data"] == {CONF_SCAN_INTERVAL: 15, CONF_MONITOR_SPEAKERS: True}
+    assert result["data"] == {CONF_SCAN_INTERVAL: 15, CONF_MONITOR_SPEAKERS: True, CONF_VOLUME_STEP: 2}
+
+
+async def test_options_flow_volume_step(hass: HomeAssistant) -> None:
+    """The volume step defaults to 2 (previous behaviour) and accepts 1..5 only."""
+    entry = MockConfigEntry(domain=DOMAIN, unique_id="aabbccddeeff", data={CONF_HOST: MOCK_HOST})
+    entry.add_to_hass(hass)
+
+    result = await hass.config_entries.options.async_init(entry.entry_id)
+    key = next(k for k in result["data_schema"].schema if k == CONF_VOLUME_STEP)
+    assert key.default() == 2
+    result = await hass.config_entries.options.async_configure(
+        result["flow_id"], {CONF_SCAN_INTERVAL: 15, CONF_VOLUME_STEP: 1}
+    )
+    assert result["data"][CONF_VOLUME_STEP] == 1
+
+    result = await hass.config_entries.options.async_init(entry.entry_id)
+    with pytest.raises(vol.Invalid):
+        await hass.config_entries.options.async_configure(
+            result["flow_id"], {CONF_SCAN_INTERVAL: 15, CONF_VOLUME_STEP: 0}
+        )
