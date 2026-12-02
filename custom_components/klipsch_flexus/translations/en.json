@@ -96,8 +96,8 @@
       "led_mode": {
         "name": "5. LED Brightness",
         "state": {
-          "dim": "Dim",
-          "normal": "Normal"
+          "dim": "Low",
+          "normal": "High"
         }
       },
       "idle_timeout": {

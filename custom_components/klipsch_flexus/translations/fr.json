@@ -97,7 +97,7 @@
         "name": "5. Luminosité de la LED",
         "state": {
           "dim": "Faible",
-          "normal": "Normal"
+          "normal": "Élevée"
         }
       },
       "idle_timeout": {

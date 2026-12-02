@@ -96,8 +96,8 @@
       "led_mode": {
         "name": "5. Brilho do LED",
         "state": {
-          "dim": "Ténue",
-          "normal": "Normal"
+          "dim": "Baixa",
+          "normal": "Alta"
         }
       },
       "idle_timeout": {

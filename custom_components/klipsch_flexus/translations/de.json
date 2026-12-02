@@ -96,8 +96,8 @@
       "led_mode": {
         "name": "5. LED-Helligkeit",
         "state": {
-          "dim": "Gedimmt",
-          "normal": "Normal"
+          "dim": "Niedrig",
+          "normal": "Hoch"
         }
       },
       "idle_timeout": {

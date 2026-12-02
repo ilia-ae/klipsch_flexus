@@ -96,8 +96,8 @@
       "led_mode": {
         "name": "5. LED 亮度",
         "state": {
-          "dim": "暗",
-          "normal": "正常"
+          "dim": "低",
+          "normal": "高"
         }
       },
       "idle_timeout": {

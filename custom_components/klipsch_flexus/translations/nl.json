@@ -96,8 +96,8 @@
       "led_mode": {
         "name": "5. Led-helderheid",
         "state": {
-          "dim": "Gedimd",
-          "normal": "Normaal"
+          "dim": "Laag",
+          "normal": "Hoog"
         }
       },
       "idle_timeout": {

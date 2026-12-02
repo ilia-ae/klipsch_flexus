@@ -102,7 +102,7 @@ Older firmware (pre-`1.1.3`) is unaffected and keeps full control via the legacy
 - **Night Mode** — reduces dynamic range for quiet listening
 - **Dialog Mode** — boosts dialog clarity (3 levels)
 - **Dirac Live** — room correction filter (auto-discovered from device)
-- **LED Brightness** — front LED: Dim / Normal
+- **LED Brightness** — front LED: Low / High (as in the Klipsch app)
 - **Idle Timeout** — idle time before auto-standby: Off / 5 / 10 / 15 / 30 min
 
 ### Settings Numbers

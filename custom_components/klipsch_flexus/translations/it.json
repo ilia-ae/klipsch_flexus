@@ -96,8 +96,8 @@
       "led_mode": {
         "name": "5. Luminosità LED",
         "state": {
-          "dim": "Soffuso",
-          "normal": "Normale"
+          "dim": "Bassa",
+          "normal": "Alta"
         }
       },
       "idle_timeout": {

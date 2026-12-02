@@ -96,8 +96,8 @@
       "led_mode": {
         "name": "5. Brillo del LED",
         "state": {
-          "dim": "Tenue",
-          "normal": "Normal"
+          "dim": "Baja",
+          "normal": "Alta"
         }
       },
       "idle_timeout": {

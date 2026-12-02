@@ -102,7 +102,7 @@ Den Live-Status pro Befehl zeigt **Download diagnostics** (Abschnitt `command_he
 - **Nachtmodus** — reduziert den Dynamikbereich für leises Hören
 - **Dialogmodus** — verbessert die Sprachklarheit (3 Stufen)
 - **Dirac Live** — Raumkorrekturfilter (automatisch vom Gerät erkannt)
-- **LED-Helligkeit** — Front-LED: Gedimmt / Normal
+- **LED-Helligkeit** — Front-LED: Niedrig / Hoch (wie in der Klipsch-App)
 - **Leerlauf-Timeout** — Leerlaufzeit bis zum automatischen Standby: Aus / 5 / 10 / 15 / 30 min
 
 ### Einstellungen (Numbers)
