@@ -14,6 +14,10 @@ CONF_DEVICE_MAC = "device_mac"
 # Read the wireless speakers' link state on every poll (one request) instead of
 # only after setup and on the "Read wireless speakers" button. Off by default.
 CONF_MONITOR_SPEAKERS = "monitor_speakers"
+# Volume up/down step on the device's 0..volume_max scale (2 = ~5% of 50, the
+# behaviour before this option existed).
+CONF_VOLUME_STEP = "volume_step"
+DEFAULT_VOLUME_STEP = 2
 
 # API timeouts (seconds) — soundbar is single-threaded and slow
 API_TIMEOUT_READ = 8
@@ -139,8 +143,10 @@ INFO_SENSORS = [
     ("surround_delay", "mdi:timer-outline", UnitOfTime.MICROSECONDS),
 ]
 
-# LED brightness options (the field accepts free strings; these are the standard set)
-LED_MODES = ["off", "dim", "bright"]
+# LED brightness options. The field accepts free strings, but only these two
+# change the LED on a CORE 300 (verified on the device: "normal" = High and
+# "dim" = Low in the Klipsch app; "bright" is accepted but has no effect).
+LED_MODES = ["dim", "normal"]
 
 # Channel levels — surround speakers, subwoofers, then tone controls
 # Display names are handled by translations (entity.number.<key>.name)

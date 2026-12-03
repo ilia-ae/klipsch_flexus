@@ -38,11 +38,13 @@
         "data": {
           "scan_interval": "Intervallo di polling (secondi)",
           "device_mac": "MAC del dispositivo (opzionale)",
-          "monitor_speakers": "Monitora altoparlanti wireless"
+          "monitor_speakers": "Monitora altoparlanti wireless",
+          "volume_step": "Passo del volume"
         },
         "data_description": {
           "device_mac": "Necessario solo se i comandi di scrittura (ingresso, modalità audio, EQ…) non si autenticano sul firmware 2026. Lascia vuoto per il rilevamento automatico; altrimenti inserisci l'indirizzo MAC della soundbar.",
-          "monitor_speakers": "Controlla a ogni interrogazione (una richiesta in più) se ogni subwoofer / surround wireless è collegato, così una disconnessione si vede sul suo sensore Connesso. Disattivato: lettura una volta dopo la configurazione e quando premi Leggi altoparlanti wireless."
+          "monitor_speakers": "Controlla a ogni interrogazione (una richiesta in più) se ogni subwoofer / surround wireless è collegato, così una disconnessione si vede sul suo sensore Connesso. Disattivato: lettura una volta dopo la configurazione e quando premi Leggi altoparlanti wireless.",
+          "volume_step": "Di quanti livelli cambia volume su/giù sulla scala 0–50 della soundbar. 1 corrisponde al telecomando; 2 era il passo fisso precedente."
         }
       }
     },
@@ -94,9 +96,8 @@
       "led_mode": {
         "name": "5. Luminosità LED",
         "state": {
-          "off": "Spento",
-          "dim": "Soffuso",
-          "bright": "Luminoso"
+          "dim": "Bassa",
+          "normal": "Alta"
         }
       },
       "idle_timeout": {
@@ -149,6 +150,9 @@
       },
       "balance": {
         "name": "Bilanciamento"
+      },
+      "volume_level": {
+        "name": "Volume (0–50)"
       }
     },
     "sensor": {

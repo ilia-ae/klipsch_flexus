@@ -50,6 +50,7 @@ def _make_player(monkeypatch):
     entry = MagicMock()
     entry.entry_id = "e1"
     entry.data = {"host": "1.2.3.4"}
+    entry.options = {}
     player = KlipschMediaPlayer(coordinator, entry)
     player.async_write_ha_state = lambda: None  # no HA registration in a unit test
     return player, coordinator, clock
@@ -194,6 +195,19 @@ async def test_volume_up_down_step_and_clamp(monkeypatch):
     player, coordinator = _volume_player(monkeypatch, volume=1)
     await player.async_volume_down()
     coordinator.api.set_volume.assert_awaited_once_with(0)
+
+
+async def test_volume_step_option(monkeypatch):
+    """The volume step option changes up/down to the chosen number of device levels."""
+    player, coordinator = _volume_player(monkeypatch, volume=21)
+    player._entry.options = {"volume_step": 1}
+    await player.async_volume_down()
+    coordinator.api.set_volume.assert_awaited_once_with(20)
+
+    player, coordinator = _volume_player(monkeypatch, volume=49)
+    player._entry.options = {"volume_step": 3}
+    await player.async_volume_up()
+    coordinator.api.set_volume.assert_awaited_once_with(50)  # clamped at max
 
 
 def test_unread_values_are_none(monkeypatch):

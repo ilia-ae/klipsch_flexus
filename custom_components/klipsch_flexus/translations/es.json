@@ -38,11 +38,13 @@
         "data": {
           "scan_interval": "Intervalo de consulta (segundos)",
           "device_mac": "MAC del dispositivo (opcional)",
-          "monitor_speakers": "Supervisar altavoces inalámbricos"
+          "monitor_speakers": "Supervisar altavoces inalámbricos",
+          "volume_step": "Paso de volumen"
         },
         "data_description": {
           "device_mac": "Solo necesario si los comandos de escritura (entrada, modo de sonido, EQ…) fallan la autenticación en el firmware 2026. Déjalo vacío para autodetección; de lo contrario, introduce la dirección MAC de la barra de sonido.",
-          "monitor_speakers": "Comprueba en cada sondeo (una petición más) si cada subwoofer / surround inalámbrico está enlazado, para que una desconexión se vea en su sensor Conectado. Desactivado: se lee una vez tras la configuración y al pulsar Leer altavoces inalámbricos."
+          "monitor_speakers": "Comprueba en cada sondeo (una petición más) si cada subwoofer / surround inalámbrico está enlazado, para que una desconexión se vea en su sensor Conectado. Desactivado: se lee una vez tras la configuración y al pulsar Leer altavoces inalámbricos.",
+          "volume_step": "Cuántos niveles cambia subir/bajar volumen en la escala 0–50 de la barra de sonido. 1 coincide con el mando; 2 era el paso fijo anterior."
         }
       }
     },
@@ -94,9 +96,8 @@
       "led_mode": {
         "name": "5. Brillo del LED",
         "state": {
-          "off": "Apagado",
-          "dim": "Tenue",
-          "bright": "Brillante"
+          "dim": "Baja",
+          "normal": "Alta"
         }
       },
       "idle_timeout": {
@@ -149,6 +150,9 @@
       },
       "balance": {
         "name": "Balance"
+      },
+      "volume_level": {
+        "name": "Volumen (0–50)"
       }
     },
     "sensor": {

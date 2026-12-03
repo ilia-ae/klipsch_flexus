@@ -17,7 +17,16 @@ except ImportError:  # HA < 2026.2
 
 from .api import KlipschAPI
 from .auth import ZERO_MAC, mac_to_colon
-from .const import API_PATHS, CONF_DEVICE_MAC, CONF_MONITOR_SPEAKERS, CONF_SCAN_INTERVAL, DOMAIN, SCAN_INTERVAL_SECONDS
+from .const import (
+    API_PATHS,
+    CONF_DEVICE_MAC,
+    CONF_MONITOR_SPEAKERS,
+    CONF_SCAN_INTERVAL,
+    CONF_VOLUME_STEP,
+    DEFAULT_VOLUME_STEP,
+    DOMAIN,
+    SCAN_INTERVAL_SECONDS,
+)
 
 
 def _is_mac_unique_id(unique_id: str | None) -> bool:
@@ -250,6 +259,7 @@ class KlipschOptionsFlow(config_entries.OptionsFlow):
                 data = {
                     CONF_SCAN_INTERVAL: user_input[CONF_SCAN_INTERVAL],
                     CONF_MONITOR_SPEAKERS: user_input.get(CONF_MONITOR_SPEAKERS, False),
+                    CONF_VOLUME_STEP: user_input.get(CONF_VOLUME_STEP, DEFAULT_VOLUME_STEP),
                 }
                 if mac:
                     data[CONF_DEVICE_MAC] = mac_to_colon(mac)
@@ -268,6 +278,10 @@ class KlipschOptionsFlow(config_entries.OptionsFlow):
                     CONF_MONITOR_SPEAKERS,
                     default=self._entry.options.get(CONF_MONITOR_SPEAKERS, False),
                 ): bool,
+                vol.Optional(
+                    CONF_VOLUME_STEP,
+                    default=self._entry.options.get(CONF_VOLUME_STEP, DEFAULT_VOLUME_STEP),
+                ): vol.All(vol.Coerce(int), vol.Range(min=1, max=5)),
             }
         )
         return self.async_show_form(

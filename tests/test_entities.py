@@ -19,7 +19,7 @@ from pytest_homeassistant_custom_component.common import MockConfigEntry, MockEn
 
 from custom_components.klipsch_flexus import number as number_platform
 from custom_components.klipsch_flexus.const import CONFIG_NUMBERS, DOMAIN, INFO_SENSORS
-from custom_components.klipsch_flexus.number import KlipschChannelLevel, KlipschSettingNumber
+from custom_components.klipsch_flexus.number import KlipschChannelLevel, KlipschSettingNumber, KlipschVolumeNumber
 from custom_components.klipsch_flexus.select import (
     KlipschDiracSelect,
     KlipschEqPresetSelect,
@@ -156,10 +156,13 @@ def test_controls_report_read_values(coordinator, entry) -> None:
 
 
 def test_led_mode_unknown_value_is_none(coordinator, entry) -> None:
-    """A non-standard LED value shows as unknown, not as 'dim'."""
+    """The device's LED values are dim/normal; anything else shows as unknown."""
     select = KlipschLedModeSelect(coordinator, entry)
+    assert select.options == ["dim", "normal"]
+    coordinator.data = {"online": True, "led_mode": "normal"}
+    assert select.current_option == "normal"
     coordinator.data = {"online": True, "led_mode": "bright"}
-    assert select.current_option == "bright"
+    assert select.current_option is None
     coordinator.data = {"online": True, "led_mode": "pulse"}
     assert select.current_option is None
 
@@ -294,3 +297,26 @@ def test_delay_sensors_use_ha_microseconds(coordinator, entry) -> None:
     units = {key: KlipschInfoSensor(coordinator, entry, key, icon, unit) for key, icon, unit in INFO_SENSORS}
     for key in ("sub_wired_delay", "sub_wireless_delay", "surround_delay"):
         assert units[key].native_unit_of_measurement == UnitOfTime.MICROSECONDS
+
+
+def test_volume_number_uses_device_scale(coordinator, entry) -> None:
+    """The volume number shows and accepts the soundbar's own 0..50 level."""
+    number = KlipschVolumeNumber(coordinator, entry)
+    coordinator.data = {"online": True, "volume": 20, "volume_max": 50}
+    assert number.native_value == 20
+    assert number.native_min_value == 0
+    assert number.native_max_value == 50
+    coordinator.data = {"online": False, "volume": 20}
+    assert number.native_value is None
+
+
+async def test_volume_number_sets_exact_level(coordinator, entry) -> None:
+    coordinator.api.set_volume = AsyncMock()
+    number = _bind(KlipschVolumeNumber(coordinator, entry))
+    coordinator.data = {"online": True, "volume": 10, "volume_max": 50}
+    await number.async_set_native_value(20)
+    coordinator.api.set_volume.assert_awaited_once_with(20)
+    assert coordinator.data["volume"] == 20
+    coordinator.api.set_volume.reset_mock()
+    await number.async_set_native_value(80)  # clamped to the device maximum
+    coordinator.api.set_volume.assert_awaited_once_with(50)

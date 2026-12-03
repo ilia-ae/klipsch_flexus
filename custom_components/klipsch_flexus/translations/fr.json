@@ -38,11 +38,13 @@
         "data": {
           "scan_interval": "Intervalle d'interrogation (secondes)",
           "device_mac": "MAC de l'appareil (optionnel)",
-          "monitor_speakers": "Surveiller les enceintes sans fil"
+          "monitor_speakers": "Surveiller les enceintes sans fil",
+          "volume_step": "Pas du volume"
         },
         "data_description": {
           "device_mac": "Nécessaire uniquement si les commandes d'écriture (entrée, mode son, EQ…) échouent à l'authentification sur le firmware 2026. Laissez vide pour la détection automatique ; sinon, saisissez l'adresse MAC de la barre de son.",
-          "monitor_speakers": "Vérifie à chaque interrogation (une requête de plus) si chaque caisson / surround sans fil est relié, pour qu'une coupure apparaisse sur son capteur Connecté. Désactivé : lecture une fois après la configuration et quand vous appuyez sur Lire les enceintes sans fil."
+          "monitor_speakers": "Vérifie à chaque interrogation (une requête de plus) si chaque caisson / surround sans fil est relié, pour qu'une coupure apparaisse sur son capteur Connecté. Désactivé : lecture une fois après la configuration et quand vous appuyez sur Lire les enceintes sans fil.",
+          "volume_step": "De combien de niveaux le volume +/- change sur l'échelle 0–50 de la barre de son. 1 correspond à la télécommande ; 2 était le pas fixe auparavant."
         }
       }
     },
@@ -94,9 +96,8 @@
       "led_mode": {
         "name": "5. Luminosité de la LED",
         "state": {
-          "off": "Éteint",
           "dim": "Faible",
-          "bright": "Vif"
+          "normal": "Élevée"
         }
       },
       "idle_timeout": {
@@ -149,6 +150,9 @@
       },
       "balance": {
         "name": "Balance"
+      },
+      "volume_level": {
+        "name": "Volume (0–50)"
       }
     },
     "sensor": {

@@ -18,6 +18,8 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .auth import ZERO_MAC, mac_to_colon
 from .const import (
+    CONF_VOLUME_STEP,
+    DEFAULT_VOLUME_STEP,
     DIRAC_OFF,
     DOMAIN,
     SELECTABLE_SOURCES,
@@ -340,8 +342,9 @@ class KlipschMediaPlayer(KlipschEntity, MediaPlayerEntity):
         return value if isinstance(value, int) and value > 0 else VOLUME_MAX_DEFAULT
 
     def _volume_step(self) -> int:
-        """Volume up/down step: ~5% of the scale, at least 1 (2 of 50)."""
-        return max(1, self._volume_max() // 20)
+        """Volume up/down step in device units (option, default 2 = ~5% of 50)."""
+        step = self._entry.options.get(CONF_VOLUME_STEP, DEFAULT_VOLUME_STEP)
+        return max(1, min(int(step), self._volume_max()))
 
     async def async_set_volume_level(self, volume: float) -> None:
         level = max(0, min(round(volume * self._volume_max()), self._volume_max()))
