@@ -236,14 +236,14 @@ commit, verifies it again and pushes only `refs/notes/local-ci`. Use
 is not on `main` (`gh workflow run local-ci.yaml -f sha=<sha>`).
 
 The workflow [**Verify signed local CI**](../.github/workflows/local-ci.yaml) runs
-on pushes to `main` and `v*` tags, on pull requests, and on `workflow_dispatch`
-(input `sha`). It never runs project code. From the workflow's own revision
-(`github.workflow_sha`) it does the following:
+on pushes to `main` and `v*` tags and on `workflow_dispatch` (input `sha`).
+There is no automatic pull request run. It never runs project code. Verifier
+self-tests (`python3 -I scripts/test_local_ci.py`) run locally as part of
+`make ci`. From the workflow's own trusted revision (`github.workflow_sha`)
+the cloud job does the following:
 
-1. Runs `python3 -I scripts/test_local_ci.py`, so the verifier proves it still
-   rejects forged, stale and incomplete evidence.
-2. Fetches the commit and `refs/notes/local-ci`, retrying for up to 3 minutes.
-3. Runs `scripts/verify_local_ci.py`. It reads the commit, its tree and its
+1. Fetches the commit and `refs/notes/local-ci`, retrying for up to 3 minutes.
+2. Runs `scripts/verify_local_ci.py`. It reads the commit, its tree and its
    `.ci/local-ci.json` as git data only, and checks these points:
    - The commit is signed (`git verify-commit`) by a key listed for
      `code@ilia.ae` in the repository variable `LOCAL_CI_ALLOWED_SIGNERS`.
@@ -331,15 +331,14 @@ force-push `ci-results`, or the job fails.
 - **Push to `main` and tags**: the workflow file comes from the pushed commit,
   and only the owner can push. The verifier also requires that commit to be
   owner-signed.
-- **Pull requests**: GitHub takes the workflow file and the verifier from the PR
-  merge commit, so the PR controls that run (it could simply `exit 0`). It is
-  therefore named **Verify signed local CI (advisory)** and means nothing on its
-  own; it has a read-only token and no secrets. The authoritative result is a
-  dispatch on `main`, which runs the verifier from `main` (`github.workflow_sha`)
+- **Pull requests**: no automatic workflow runs from a PR merge commit.
+  After reviewing the diff and running the checks locally, the owner dispatches
+  the workflow on `main`. It runs the verifier from `main` (`github.workflow_sha`)
   and sets the commit status `local-ci/verified` on the PR head. A dispatch from
   any other ref is skipped. Fork PR tokens cannot write commit statuses.
-- **Releases** ([release.yaml](../.github/workflows/release.yaml)): the workflow
-  accepts only tags `vX.Y.Z` and `vX.Y.Z-beta.N`, and checks that the tag equals
+- **Archived cloud release workflow** ([release.yaml](../.github/workflows/release.yaml)):
+  disabled under the owner's local-only policy of 2026-12-03. Its retained
+  definition accepts only tags `vX.Y.Z` and `vX.Y.Z-beta.N`, and checks that the tag equals
   `v` plus the `manifest.json` version. It runs the same
   verifier for the tag's commit, and also requires the tag to be an annotated
   tag signed by an allowed signer (`git verify-tag`). Only then does
@@ -350,11 +349,15 @@ One-time setup for the owner: put the allowed signers in the repository variable
 `gh variable set LOCAL_CI_ALLOWED_SIGNERS < ~/.ssh/allowed_signers`. If you
 protect `main` with required checks, require the commit status
 **`local-ci/verified`** with **GitHub Actions** as its expected source. Do not
-require the job **Verify signed local CI**: on a pull request the only check run
-with a matching name would come from the PR's own workflow file. The owner's
+require the job **Verify signed local CI** as a PR check: PRs have no automatic
+verification run; the owner dispatches the trusted verifier. The owner's
 signed pushes to `main` are verified by the push run of the same workflow.
 
 ### Releases
+
+The cloud release workflow is disabled by the owner's decision of 2026-12-03.
+The commands below prepare releases locally; a tag push does not publish a
+GitHub release automatically. Publish reviewed artifacts explicitly.
 
 User-facing changes ship first as a beta. A stable release follows only on the
 owner's word.
@@ -385,11 +388,13 @@ steps with `VERSION=x.y.z`. Without `BASE`, `release-beta-next` uses the
 
 ### Pull requests and Dependabot
 
-Pull request commits are not owner-signed and carry no evidence, so
-**Verify signed local CI (advisory)** fails on them at first. That is expected,
-and that run is advisory anyway; `local-ci/verified` is what counts. Dependabot
-PRs change requirement files or `.github/`, so they always need `CONFIRM=1`
-after you have read the bump. After reviewing the PR:
+Automatic Dependabot updates are disabled under the owner's policy of
+2026-12-03; the old configuration is archived as
+`.github/dependabot.disabled.yml`. Audit and update dependencies locally.
+Existing PRs carry no local evidence until the owner has checked them.
+`local-ci/verified` is published only after a dispatch on trusted `main`.
+Dependency PRs change requirement files or `.github/`, so they always need
+`CONFIRM=1` after you have read the bump. After reviewing the PR:
 
 ```bash
 make ci-pr PR=<number>             # CONFIRM=1 if it changes anything beyond integration code, tests/test_*.py and docs

@@ -1,3 +1,5 @@
+# Disabled by owner on 2026-12-03: dependency checks and updates run locally.
+# Archived configuration; do not restore the active Dependabot filename.
 # Dependabot PRs are not owner-signed and carry no local CI evidence, so the
 # advisory "Verify signed local CI (advisory)" run fails on them and the commit
 # status local-ci/verified is missing until the owner reads the bump and runs

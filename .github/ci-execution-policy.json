@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "owner_decision": "2026-12-03",
+  "checks": "local-only",
+  "cloud_project_builds_tests_scans_deploys": false,
+  "cloud_ci_allowed_workflows": [
+    ".github/workflows/local-ci.yaml"
+  ],
+  "cloud_ci_scope": "Verify signatures of immutable completed local CI evidence; no project execution or code from untrusted pull requests.",
+  "dependencies": "Audit and update locally; automatic Dependabot PR jobs disabled.",
+  "dependabot_archive": ".github/dependabot.disabled.yml",
+  "evidence": "Bind exact commit/tree, check policy, results and log hashes to an allowed signer; missing evidence is not success.",
+  "operational_exceptions": "GoLauncher telemetry and distribution live in separately reviewed operational repositories; do not change those as part of checks."
+}
